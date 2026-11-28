@@ -1,3 +1,5 @@
+import { workbench } from "../data/site.js";
+
 function RoomHeader() {
   return (
     <header className="room-header">
@@ -9,8 +11,8 @@ function RoomHeader() {
       <p className="room-lead">{"一张带日期的近况，不把忙碌当作进展。"}</p>
       <p className="room-updated">
         {"更新于 "}
-        <time data-room-updated="" dateTime="2026-10-26">
-          {"2026-10-26"}
+        <time data-room-updated="" dateTime={workbench.updated}>
+          {workbench.updated}
         </time>
       </p>
     </header>

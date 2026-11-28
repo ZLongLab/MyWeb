@@ -7,7 +7,7 @@ export interface Project {
   category: string;
   summary: string;
   tags: string[];
-  image?: { src: string; caption?: string };
+  image?: { src: string; width: number; height: number; caption?: string };
 }
 export interface Article {
   id: string;

@@ -158,23 +158,23 @@ function StoryboardVisual() {
 function RecallVisual() {
   return (
     <div className="project-visual custom-card-visual" aria-hidden="true">
-      <div className="mini-surface recall-mini">
+      <div className="mini-surface">
         <div className="recall-search">
-          <span>⌕ 离线 OCR · 关键词</span>
-          <b>0.04s</b>
+          <span>⌕ 搜索晾衣绳</span>
+          <b>本地 OCR</b>
         </div>
         <div className="recall-hits">
           <div>
-            <span>notes/lab-04.pdf</span>
-            <b>命中 3 处</b>
+            <span>课程笔记</span>
+            <b>剪贴板文字</b>
           </div>
           <div>
-            <span>docs/paper-outline.md</span>
-            <span>全文索引</span>
+            <span>实验资料.pdf</span>
+            <b>文档正文</b>
           </div>
           <div>
-            <span>slides/week-07.png</span>
-            <span>图片文字</span>
+            <span>页面截图.png</span>
+            <b>图片文字</b>
           </div>
         </div>
       </div>
@@ -182,25 +182,19 @@ function RecallVisual() {
   );
 }
 
-function ArchiveVisual() {
+function CaptureVisual() {
   return (
     <div className="project-visual custom-card-visual" aria-hidden="true">
-      <div className="mini-surface archive-mini">
+      <div className="mini-surface">
         <div className="mini-bar">
-          <span>分类建议</span>
-          <span className="mini-pill">待确认归档</span>
+          <span>选区工具栏</span>
+          <span className="mini-mono">Alt+S</span>
         </div>
-        <div className="archive-rows">
-          <div>
-            <span>实验报告.docx</span>
-            <i>→</i>
-            <b>课程 / 实验</b>
-          </div>
-          <div>
-            <span>综述文献.pdf</span>
-            <i>→</i>
-            <b>参考资料</b>
-          </div>
+        <div className="capture-mini-selection" />
+        <div className="capture-mini-modes">
+          <span className="mini-pill">截图</span>
+          <span>长截图</span>
+          <span>视频</span>
         </div>
       </div>
     </div>
@@ -367,7 +361,7 @@ export default function ProjectVisual({ project }) {
   if (project.id === "prompt-optimizer") return <OptimizerVisual />;
   if (project.id === "video-prompts") return <StoryboardVisual />;
   if (project.id === "recallai") return <RecallVisual />;
-  if (project.id === "document-assistant") return <ArchiveVisual />;
+  if (project.id === "document-assistant") return <CaptureVisual />;
   if (project.id === "folia-android") return <AudioVisual />;
   if (project.id === "frame-studio") return <FrameVisual />;
   if (project.id === "focus-lab") return <FocusVisual />;

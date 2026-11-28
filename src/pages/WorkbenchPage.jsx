@@ -1,5 +1,6 @@
 import ToolShortcut from "../components/ToolShortcut.jsx";
 import LocalDataVault from "../components/LocalDataVault.jsx";
+import { workbench } from "../data/site.js";
 function ImageToolsShortcut() {
   return (
     <ToolShortcut
@@ -186,8 +187,8 @@ function WorkbenchHero() {
       {"\n      "}
       <p className="workbench-updated">
         {"最近整理 "}
-        <time dateTime="2026-10-26" data-workbench-updated="">
-          {"2026.10.26"}
+        <time dateTime={workbench.updated} data-workbench-updated="">
+          {workbench.updated}
         </time>
       </p>
       {"\n      "}

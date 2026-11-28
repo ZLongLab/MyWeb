@@ -51,10 +51,10 @@ function AboutStory() {
         </p>
         <p>
           {
-            "从本地资料检索到文档整理，我希望把具体的问题做成能用的小工具。这里先从"
+            "我把日常遇到的问题做成小工具，从本地资料检索到截图和录屏。这里的"
           }
           <span className="about-inline-emphasis">{"作品和文章"}</span>
-          {"开始，把实现方法、取舍和还没解决的地方慢慢写清楚。"}
+          {"记录它们的用法、实现过程和做功能时的取舍。"}
         </p>
         <p>
           <a className="text-link" href="workbench.html">

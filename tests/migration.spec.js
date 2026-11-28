@@ -119,6 +119,14 @@ test("Every project and article, including missing IDs, keeps content and share 
     await ready(page, "project.html?id=" + project.id);
     await expect(page.locator("#project-title")).toHaveText(project.title);
     await expect(page.locator("#project-summary")).toHaveText(project.summary);
+    if (project.image) {
+      const image = page.locator("#project-figure img");
+      await expect(image).toBeVisible();
+      await expect(image).toHaveAttribute("src", project.image.src);
+      await expect
+        .poll(() => image.evaluate((img) => img.complete && img.naturalWidth > 0))
+        .toBe(true);
+    }
   }
   for (const article of oldWindow.SITE_ARTICLES) {
     await ready(page, "article.html?id=" + article.id);

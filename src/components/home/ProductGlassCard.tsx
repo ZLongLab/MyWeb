@@ -34,8 +34,8 @@ export default function ProductGlassCard({
           <img
             src={project.image.src}
             alt={project.image.caption || project.title}
-            width="960"
-            height="600"
+            width={project.image.width}
+            height={project.image.height}
             loading="lazy"
           />
         </a>

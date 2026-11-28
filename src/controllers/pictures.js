@@ -16,7 +16,7 @@ export default function initialize(scope) {
       if (image.smallSrc) {
         var source = document.createElement("source");
         source.type = "image/webp";
-        source.srcset = image.smallSrc + " 640w, " + image.src + " 960w";
+        source.srcset = image.smallSrc + " 640w, " + image.src + " " + image.width + "w";
         source.sizes = options.sizes || "(max-width: 768px) 92vw, 720px";
         frame.append(source);
       }

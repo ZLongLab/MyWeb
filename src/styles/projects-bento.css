@@ -513,34 +513,19 @@ body[data-page="projects"] .portfolio-project:not([data-layout="feature"]) {
   font-weight: 500;
   color: var(--morning-accent);
 }
-.archive-rows {
-  display: grid;
-  gap: 7px;
+.capture-mini-selection {
+  height: 48px;
+  border: 1px dashed #809d90;
+  border-radius: 4px;
+  background: linear-gradient(145deg, #f4f9f7, #e6efec);
 }
-.archive-rows > div {
+.capture-mini-modes {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 10px;
+  flex-wrap: wrap;
+  gap: 5px 9px;
   color: var(--morning-muted);
-}
-.archive-rows span {
-  padding: 4px 7px;
-  border-radius: 6px;
-  background: #f4f3f0;
-  white-space: nowrap;
-}
-.archive-rows i {
-  font-style: normal;
-  color: var(--morning-meta);
-}
-.archive-rows b {
-  padding: 4px 7px;
-  border-radius: 6px;
-  background: #f8f2ea;
-  color: #775a35;
-  font-weight: 500;
-  white-space: nowrap;
+  font-size: 10px;
 }
 .audio-mini {
   display: flex;

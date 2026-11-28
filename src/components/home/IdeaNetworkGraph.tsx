@@ -8,8 +8,8 @@ const nodes = [
     href: "project.html?id=recallai",
   },
   {
-    id: "docs",
-    title: "资料整理",
+    id: "capture",
+    title: "截图录屏",
     x: 212,
     y: 56,
     href: "project.html?id=document-assistant",

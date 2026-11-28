@@ -1,16 +1,16 @@
 // 工作台只记录已在本站项目中确认的内容；updated 是人工核对日期，不随浏览时间变化。
 window.SITE_WORKBENCH = {
-  updated: '2026-11-25',
+  updated: '2026-11-28',
   focus: [
-    { projectId: 'personal-site', label: '内容整理', description: '已补齐图片工坊与视频灵感室使用教程，重绘图片灵感室 20 张原创构图插画，重构工具箱 8 工具矩阵与提示词优化器晨瓷主题。' },
-    { projectId: 'recallai', label: '本地资料检索', description: '整理关键词检索、离线 OCR，以及原位置索引与复制收纳之间的使用边界。' },
-    { projectId: 'document-assistant', label: '文档整理', description: '把规则分类、确认归档和备份恢复的取舍写清楚，保留源码与下载版本的区别。' },
+    { projectId: 'personal-site', label: '声光特辑', description: '星轨八音盒、夜空烟花湖与圣诞夜组成声光特辑，首页可打开这三组互动页面。' },
+    { projectId: 'recallai', label: '记忆晾衣绳', description: '2.6.0 把剪贴板、文档和随手记放到可搜索的晾衣绳上，手动拖入的文件默认保留副本。' },
+    { projectId: 'document-assistant', label: '截图与录屏', description: 'SnapFlow 整合截图、滚动长截图和区域录屏，框选时可吸附窗口，长图可以边滚动边预览拼接结果。' },
     { projectId: 'folia-android', label: '开源适配', description: '记录基于 Folia 的 Android 适配与工程集成，保留原作者归属和开源许可。' }
   ],
   tools: [
     { title: 'Electron · React · TypeScript', purpose: '桌面界面', description: '用于 RecallAI 的桌面界面、交互和应用逻辑。', projectId: 'recallai' },
     { title: 'SQLite FTS5 · 本地 OCR', purpose: '内容检索', description: '把文档和图片里的文字转成可查询的本地资料索引。', projectId: 'recallai' },
-    { title: 'Python · PySide6 · SQLite', purpose: '文档整理', description: '用于 DocumentAssistant 的本地界面、文档记录与分类归档流程。', projectId: 'document-assistant' },
+    { title: 'Python · PySide6', purpose: '桌面截图与录屏', description: '用于 SnapFlow 的选区交互、截图标注和录屏工具栏。', projectId: 'document-assistant' },
     { title: 'Capacitor · React · TypeScript', purpose: '移动端适配', description: '用于 Folia 的 Android 适配、构建和界面集成。', projectId: 'folia-android' }
   ],
   updates: [

@@ -34,71 +34,68 @@ window.SITE_PROJECTS = [
     id: 'recallai',
     title: 'RecallAI',
     category: '本地工具',
-    summary: '把散落的文件、文档和图片文字，变成可以在本机检索的资料库。',
-    tags: ['Electron', 'React', 'TypeScript', 'SQLite FTS5', '离线 OCR'],
-    keywords: ['本地检索', 'OCR 识别', '资料整理'],
-    status: '本地开发 · v0.25.0',
+    summary: '把剪贴板内容、文档和随手记挂上可搜索的晾衣绳，按 Alt+Space 呼出。',
+    tags: ['Electron', 'React', 'TypeScript', 'SQLite FTS5', '本地 OCR'],
+    keywords: ['记忆晾衣绳', '本地检索', '剪贴板历史', '截图文字', '中转篮', '资料整理'],
+    status: '本地开发 · v2.6.0',
     featured: true,
     image: {
-      src: 'assets/images/recallai-preview-960.webp', smallSrc: 'assets/images/recallai-preview-640.webp', width: 960, height: 608,
-      caption: 'RecallAI 应用界面示例（v0.23）；当前开发版本见上方项目状态。'
+      src: 'assets/images/recallai-2-6-preview.webp', smallSrc: 'assets/images/recallai-2-6-preview-640.webp', width: 980, height: 650,
+      caption: 'RecallAI 2.6.0 的待机预览，展示应用内置的示例卡片。'
     },
-    detail: 'RecallAI 是一个面向 Windows 的本地资料检索工具。可以用文件名、文档正文或截图里的文字找资料，再用收藏、标签、备注和专题资料夹继续整理。\n\n检索、文字提取和 OCR 在本机完成，无需账号或 AI API。当前项目状态为本地开发 v0.25.0；下方分别说明使用方式、实现取舍和仍需注意的边界。',
+    detail: 'RecallAI 是 Windows 上的本地资料搜索工具。按 Alt+Space 呼出「记忆晾衣绳」，就能用文件名、正文片段或截图里的文字找回资料。文档索引、OCR 和搜索都在本机完成。',
     sections: [
       {
-        heading: '从什么问题出发',
-        paragraphs: ['课程资料、文档和截图分散在不同目录时，只记得内容里的一个词，也可能很难找到对应文件。RecallAI 把这些内容线索放进同一个本地索引，让资料可以按内容被重新找到。', '找到以后还需要继续整理。收藏、标签、备注和专题记录的是资料之间的关系，同一份资料可以属于多个专题，归类时不必反复复制文件。']
+        heading: '把资料挂上晾衣绳',
+        paragraphs: ['可以直接拖入文件、图片或文字，也可以点击「开始工作」，让 RecallAI 记录剪贴板中的文字、截图与受支持的文件。', '按课程或项目新建主题晾衣绳，用备注、置顶和彩色夹标记常用资料。']
       },
       {
-        heading: '实际怎么用',
-        ordered: true,
-        list: ['先选择整理方式：仅索引文件或文件夹，继续从原位置读取；复制收纳则创建独立副本并保留来源原件。', '选择资料后等待扫描与文字提取。文字文档读取原生内容，支持的图片与扫描页使用本地 OCR；界面会展示进度和失败项。', '输入文件名、正文关键词或图片文字查找结果，打开原件或收纳副本，并按需要加入收藏、标签、备注和专题。', '资料发生变化后，原位置索引可重新扫描；同一来源再次收纳会先核对差异，确认后补入新增内容或另存修改版本。']
+        heading: '按内容和来源查找',
+        paragraphs: ['PDF、DOCX、XLSX、PPTX 和纯文本支持正文搜索，截图可以按识别出的文字查找。输入 @微信 可按来源筛选，输入 #待办 可筛选红夹卡片。']
       },
       {
-        heading: '实现与取舍',
-        paragraphs: ['界面使用 Electron、React 与 TypeScript，本地索引使用 SQLite FTS5。文档提取与 Tesseract.js 中英文 OCR 负责把不同资料转成可检索的文字，扫描和识别由后台任务处理。', '原位置索引适合继续沿用已有目录；复制收纳适合保留一份独立资料库。这两种方式并存，也意味着需要明确提示打开的是原件还是副本，以及来源变化后如何更新。', '当前检索以关键词和明确的筛选条件为基础。它能找出匹配文字，但不会替用户生成文档答案；重要内容仍然回到原文阅读。']
+        heading: '用中转篮批量取用',
+        paragraphs: ['找到卡片后，可以打开文件，或复制文字和截图。把卡片放进中转篮，可以批量拖出到其他应用，也可以把多张截图横向或纵向拼接。']
       },
       {
-        heading: '目前进展：旧索引转为收纳副本',
-        paragraphs: ['v0.25.0 在“设置与资料源”中加入“转为复制收纳”：把指定来源已经索引的文件复制进资料库，保留原件，以及原来的收藏、标签、备注和专题关系。', '转换前会核对文件状态；来源缺失、内容变化或目标冲突时会给出提示，避免把变化悄悄覆盖过去。下面是隔离示例资料完成转换后的设置页面。'],
-        image: { src: 'assets/images/recallai-adoption-preview-960.webp', smallSrc: 'assets/images/recallai-adoption-preview-640.webp', width: 960, height: 608, caption: 'RecallAI v0.25.0：旧索引转为复制收纳后的状态，使用隔离示例资料。' }
+        heading: '文件保存在哪里',
+        paragraphs: ['手动拖入的文件默认保存副本，单份上限为 50 MiB。保存副本后，即使原件改名或移动，也可以打开卡片中的文件。超过上限、关闭副本保存时拖入的文件，以及监控目录中的文件，仍从原路径打开。', '监控文件夹默认收录添加后新建或修改的文件。如需搜索原有资料，可以在设置中开启历史文件索引。']
       },
       {
-        heading: '使用边界',
-        list: ['OCR 受图片清晰度、版式和字形影响，识别文字可能有误；近似匹配也需要核对原文。', '复制收纳保留的是独立副本，原件后续修改不会自动同步；再次收纳时需要核对并确认增量。', '索引备份不包含实际资料文件和收纳任务记录，完整备份需要同时保存这些内容。收纳副本不能替代独立备份。', '本站提供项目介绍与界面示例，当前没有在线演示或 RecallAI 安装包下载入口。']
+        heading: '控制剪贴板采集',
+        paragraphs: ['首次启动时处于待机状态。可以在设置里调整采集范围，也可以从托盘暂停采集。未标记的临时截图默认保留 3 天，保留期限可在设置中修改。']
       }
     ],
     articleId: 'recallai-local-search'
   },
   {
     id: 'document-assistant',
-    title: 'DocumentAssistant',
+    title: 'SnapFlow · 轻截录屏',
     category: '本地工具',
-    summary: '为课程资料、实验报告和文献提供分类归档，也把截图、标注和录屏放在顺手的位置。',
-    tags: ['Python', 'PySide6', 'SQLite', '文档管理'],
-    keywords: ['文档归档', '截图标注', '本地整理'],
-    status: '源码 v0.23.4',
+    summary: '按 Alt+S 框选屏幕，随手标注、滚动截长图或录制选区。截图可以复制、保存或贴在桌面。',
+    tags: ['Python', 'PySide6', 'Windows'],
+    keywords: ['SnapFlow', '轻截录屏', 'DocumentAssistant', '截图标注', '滚动长截图', '区域录屏', '桌面贴图'],
+    status: '公开源码 · v0.23.4',
     featured: true,
     image: {
-      src: 'assets/images/documentassistant-preview-960.webp', smallSrc: 'assets/images/documentassistant-preview-640.webp', width: 960, height: 600,
-      caption: 'DocumentAssistant 文档分类与归档界面示例。'
+      src: 'assets/images/snapflow-capture.webp', smallSrc: 'assets/images/snapflow-capture-640.webp', width: 948, height: 600,
+      caption: 'SnapFlow 的框选截图与标注工具栏示例。'
     },
-    sceneImage: { src: 'assets/images/documentassistant-dark-preview-960.webp', smallSrc: 'assets/images/documentassistant-dark-preview-640.webp', width: 960, height: 594, caption: 'DocumentAssistant 深色界面示例：临时示例资料，非当前默认主题。' },
-    detail: '一个 Windows 本地文档管理与截图工具。根据文档内容给出规则分类建议，确认后复制归档并保留来源文件；可检索文件名、正文、标签与备注，支持文档库备份和归档恢复。分类与检索无需 AI API。\n\n截图工具包含原位标注、滚动长截图，以及可选电脑声音的区域录屏。本地整理的源码版本为 0.23.4。',
-    sourceUrl: 'https://github.com/ZLongLab/DocumentAssistant',
+    detail: 'SnapFlow 是一款 Windows 本地截图与录屏工具，从 DocumentAssistant 的截图功能发展而来。按 Alt+S 打开选区工具栏，可以在截图、长截图和视频之间切换。',
+    sourceUrl: 'https://github.com/ZLongLab/SnapFlow',
     articleId: 'documentassistant-confirm-before-archive',
     sections: [
       {
-        heading: '整理流程：建议、检查，再复制归档',
-        paragraphs: ['选择文档库，添加文件或扫描文件夹，查看正文与规则分类建议，再调整分类、课程、项目和标签，确认后复制归档。来源文件保留；重复内容会提示，同名文件会自动编号。', '归档前核对扫描时的内容哈希，发现文件变化时要求重新读取，避免把旧正文和分类建议套用到已经修改的文件。']
+        heading: '框选与标注',
+        paragraphs: ['可以手动框选，也可以用窗口吸附定位。选区内支持画笔、矩形、箭头、文字和马赛克标注。完成后可以复制到剪贴板、保存为 PNG，或把截图置顶贴在桌面上。']
       },
       {
-        heading: '归档以后：检索与日常操作',
-        paragraphs: ['在文档库检索文件名、正文、标签与备注，查看阅读状态与支持的 PDF 页面预览，再打开需要的文件。Ctrl+F 快速进入搜索，F5 刷新结果及文件状态。', '截图、标注与录屏作为独立入口使用，具体能力和适用范围见源码仓库说明。']
+        heading: '滚动长截图',
+        paragraphs: ['在选区里手动滚动，或启动自动滚动。采集过程中可以查看实时拼接预览，结束后再标注、复制或保存。']
       },
       {
-        heading: '版本与恢复',
-        paragraphs: ['本机文档记录的源码版本为 v0.23.4，下载包仍为 v0.23.3，源码改动与安装包功能可能不同。本站截图使用示例资料，不代表每个已发布版本的默认界面。', '文档库提供备份与恢复，执行前应检查备份范围和目标位置。保留来源文件、复制归档和独立备份分别承担不同用途。']
+        heading: '区域录屏',
+        paragraphs: ['录制指定区域时，可以选择无声模式或收录电脑声音。停止后先预览，再导出 MP4。']
       }
     ]
   },
@@ -106,11 +103,11 @@ window.SITE_PROJECTS = [
     id: 'folia-android',
     title: 'Folia · Android 适配',
     category: '开源适配',
-    summary: '基于 Folia 开源音乐播放器，为 Android 使用场景整理打包和运行适配。',
+    summary: '把开源音乐播放器 Folia 适配到 Android，支持配置网易云音乐服务地址。',
     tags: ['开源适配', 'Capacitor', 'React', 'TypeScript'],
     status: 'Android 适配 · v0.7.19',
-    detail: '基于 chthollyphile/folia-major 开源项目进行的 Android 适配。原项目提供音乐播放、歌词与多端界面，本站展示的是基于现有项目的适配与工程集成工作。\n\n适配使用 Capacitor，包含面向 Android 的构建和同步流程。保留原项目作者归属与 AGPL-3.0 许可；具体音乐服务的可用性仍取决于相应服务、网络与账号条件。',
-    sourceUrl: 'https://github.com/ZLongLab/folia-major'
+    detail: '基于 chthollyphile/folia-major 开源项目的 Android 适配，沿用原项目的音乐播放与歌词界面。通过 Capacitor 打包成 Android 应用，可以在应用中配置网易云音乐服务地址。在线播放取决于音乐服务、网络和账号设置。\n\n源码入口指向 Android 适配分支。项目保留原作者署名与 AGPL-3.0 许可。',
+    sourceUrl: 'https://github.com/ZLongLab/folia-major/tree/codex/android-xiaomi-0.7.19'
   },
   {
     id: 'frame-studio',
@@ -171,9 +168,10 @@ window.SITE_PROJECTS = [
     id: 'personal-site',
     title: '有间小站 · 个人网站',
     category: '网站',
-    summary: '把已经做过的东西放在一起，也为新的文章、想法和交流留出位置。',
+    summary: '这里收着我的作品和开发手记，也有可以直接使用的图片、提示词和声光互动工具。',
     tags: ['React', 'Vite', 'JavaScript / TypeScript', 'CSS'],
     status: '持续完善',
+    sourceUrl: 'https://github.com/ZLongLab/MyWeb',
     detail: '有间小站使用 React 与 Vite 组织 22 个多页入口，界面代码采用 JavaScript 与 TypeScript，样式使用 CSS。文章、项目与近况维护在本地数据文件中，构建后通过 GitHub Pages 提供静态访问。\n\n站内包括作品与开发记录、图片工坊、画框工坊、图片与视频灵感室、专注白噪音实验室、声光互动特辑（星轨八音盒、夜空烟花湖、圣诞夜粒子树），以及浏览器本地随手便签与统一本地数据保险箱。'
   }
 ];
