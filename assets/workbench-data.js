@@ -2,7 +2,7 @@
 window.SITE_WORKBENCH = {
   updated: '2026-11-28',
   focus: [
-    { projectId: 'personal-site', label: '声光特辑', description: '星轨八音盒、夜空烟花湖与圣诞夜组成声光特辑，首页可打开这三组互动页面。' },
+    { projectId: 'personal-site', label: '网站内容更新', description: '首页可打开星轨八音盒、夜空烟花湖和圣诞夜。图片工坊与视频灵感室的使用教程收在开发手记。' },
     { projectId: 'recallai', label: '记忆晾衣绳', description: '2.6.0 把剪贴板、文档和随手记放到可搜索的晾衣绳上，手动拖入的文件默认保留副本。' },
     { projectId: 'document-assistant', label: '截图与录屏', description: 'SnapFlow 整合截图、滚动长截图和区域录屏，框选时可吸附窗口，长图可以边滚动边预览拼接结果。' },
     { projectId: 'folia-android', label: '开源适配', description: '记录基于 Folia 的 Android 适配与工程集成，保留原作者归属和开源许可。' }
