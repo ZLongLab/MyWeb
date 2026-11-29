@@ -25,7 +25,7 @@ export default function HomeGalleryFooter({ page }: { page?: string }) {
         </nav>
         <div className="footer-thanks">
           <p>Thanks for visiting!</p>
-          <a href="feed.xml">订阅 RSS ↗</a>
+          <a href="feed.xml">订阅 RSS →</a>
           <a
             href="https://github.com/ZLongLab"
             target="_blank"

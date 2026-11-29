@@ -551,7 +551,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .site-nav { gap: 6px; }
   .site-nav > a, .site-nav .nav-search { padding-inline: 8px; font-size: 12px; }
 }
-@media (max-width: 639px) {
+@media (width < 640px) {
   .about-hero-meta { align-items: flex-start; flex-direction: column; gap: 13px; }
   .about-intro h1 { margin-top: 22px; }
   .about-title-rest { display: block; }

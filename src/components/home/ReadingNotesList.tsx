@@ -10,7 +10,7 @@ export default function ReadingNotesList() {
           <i className="section-dot dot-mist" aria-hidden="true" />
           书房笔记 / 最近写的
         </h2>
-        <a href="articles.html">所有记录 ↗</a>
+        <a href="articles.html">所有记录 →</a>
       </div>
       {homeData.reading.map((book) => (
         <a className="gallery-list-row" key={book.title} href="life.html">

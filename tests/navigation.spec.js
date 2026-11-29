@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("List return restores scroll position and old deep section links still land correctly", async ({
+test("List return and section links land at the expected positions", async ({
   page,
 }) => {
   await page.goto("articles.html?view=time");
@@ -24,7 +24,9 @@ test("List return restores scroll position and old deep section links still land
         .evaluate((node) => node.getBoundingClientRect().top),
     )
     .toBeLessThan(300);
-  await page.goto("articles.html?view=topics#garden-map");
+  await page.goto("");
+  await page.getByRole("link", { name: "在记录之间，找到新的连接 →", exact: true }).click();
+  await expect(page).toHaveURL(/\/articles\.html\?view=topics#garden-map$/);
   await expect(page.locator("#garden-map")).toBeVisible();
   await expect
     .poll(() =>

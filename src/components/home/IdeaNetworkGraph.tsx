@@ -90,8 +90,15 @@ export default function IdeaNetworkGraph() {
           </a>
         ))}
       </svg>
-      <a className="gallery-text-link" href="articles.html#garden">
-        在记录之间，找到新的连接 ↗
+      <ul className="idea-links" role="list">
+        {nodes.map((node) => (
+          <li key={node.id}>
+            <a href={node.href}>{node.title}</a>
+          </li>
+        ))}
+      </ul>
+      <a className="gallery-text-link" href="articles.html?view=topics#garden-map">
+        在记录之间，找到新的连接 →
       </a>
     </section>
   );

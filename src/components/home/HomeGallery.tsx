@@ -137,7 +137,7 @@ export default function HomeGallery() {
               <i className="section-dot dot-mint" aria-hidden="true" />
               制作的产品
             </h2>
-            <a href="projects.html">全部作品 ↗</a>
+            <a href="projects.html">全部作品 →</a>
           </div>
           <div className="product-glass-grid">
             {featured.map((project, index) => (
@@ -155,7 +155,7 @@ export default function HomeGallery() {
               <i className="section-dot dot-warm" aria-hidden="true" />
               在线小工具
             </h2>
-            <a href="workbench.html">前往工作台 ↗</a>
+            <a href="workbench.html">前往工作台 →</a>
           </div>
           <div className="gallery-tools-grid">
             {ONLINE_TOOLS.map((tool) => (
@@ -176,7 +176,7 @@ export default function HomeGallery() {
                 </div>
                 <p>{tool.desc}</p>
                 <span className="gallery-tool-go" aria-hidden="true">
-                  打开工具 ↗
+                  打开工具 →
                 </span>
               </a>
             ))}

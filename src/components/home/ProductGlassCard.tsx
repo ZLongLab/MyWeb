@@ -19,7 +19,7 @@ export default function ProductGlassCard({
           ))}
         </div>
         <p>{project.summary}</p>
-        <span className="product-detail">探索作品 ↗</span>
+        <span className="product-detail">探索作品 →</span>
       </a>
       {project.image && (
         <a
@@ -38,6 +38,9 @@ export default function ProductGlassCard({
             height={project.image.height}
             loading="lazy"
           />
+          <span className="image-preview-hint" aria-hidden="true">
+            查看大图 ⤢
+          </span>
         </a>
       )}
     </article>

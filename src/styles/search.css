@@ -43,7 +43,7 @@
 .site-search-dialog a:focus-visible,.site-search-dialog button:focus-visible,.site-nav .nav-search:focus-visible{outline:2px solid var(--control-focus,var(--green));outline-offset:2px}
 .site-search-copy-field{position:fixed;left:0;top:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
 @media(min-width:640px) and (max-width:1050px){.site-nav .nav-search{font-size:13px}}
-@media(max-width:639px){
+@media(width < 640px){
   .site-nav .nav-search{justify-content:flex-start;min-height:48px;padding:11px 12px;font-size:14px}
   .site-search-dialog{width:calc(100% - 28px);max-height:calc(100dvh - 28px);padding:20px 17px 0;border-radius:11px}
   .site-search-header{margin-bottom:17px;gap:10px}

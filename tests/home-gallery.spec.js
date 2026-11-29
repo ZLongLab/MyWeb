@@ -45,11 +45,27 @@ for (const width of [1440, 390]) {
       expectedDays,
     );
     await expect(page.locator(".gallery-metrics")).toContainText(expectedTotal);
-    await page.locator('.idea-card a[aria-label="视频灵感"]').hover();
-    await expect(page.locator(".idea-card line.is-connected")).toHaveCount(3);
-    await expect(
-      page.locator('.idea-card a[aria-label="视频灵感"]'),
-    ).toHaveAttribute("href", "video-prompts.html");
+    if (width === 1440) {
+      const graphLink = page.locator('.idea-card a[aria-label="视频灵感"]');
+      await graphLink.hover();
+      await expect(page.locator(".idea-card line.is-connected")).toHaveCount(3);
+      await expect(graphLink).toHaveAttribute("href", "video-prompts.html");
+    } else {
+      const links = page.locator(".idea-links a");
+      await expect(links).toHaveCount(7);
+      await expect(links.filter({ hasText: "视频灵感" })).toHaveAttribute(
+        "href",
+        "video-prompts.html",
+      );
+      const heights = await links.evaluateAll((items) =>
+        items.map((link) => link.getBoundingClientRect().height),
+      );
+      expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
+    }
+    await page.locator(".product-1 .product-preview").click();
+    await expect(page.locator("dialog.image-viewer")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("dialog.image-viewer")).toBeHidden();
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -66,3 +82,20 @@ for (const width of [1440, 390]) {
     expect(external).toEqual([]);
   });
 }
+
+test("Homepage hero fits a 320 × 568 viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("");
+  await expect(page.locator("html")).toHaveAttribute("data-react-ready", "true");
+  const bounds = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return {
+      heroRight: document.querySelector(".prism-scene").getBoundingClientRect().right,
+      actionsBottom: document.querySelector(".hero-actions").getBoundingClientRect().bottom,
+      pageWidth: document.documentElement.scrollWidth,
+    };
+  });
+  expect(bounds.heroRight).toBeLessThanOrEqual(300);
+  expect(bounds.actionsBottom).toBeLessThanOrEqual(568);
+  expect(bounds.pageWidth).toBe(320);
+});
