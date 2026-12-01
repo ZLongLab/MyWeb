@@ -34,16 +34,16 @@ window.SITE_PROJECTS = [
     id: 'recallai',
     title: 'RecallAI',
     category: '本地工具',
-    summary: '把剪贴板内容、文档和随手记挂上可搜索的晾衣绳，按 Alt+Space 呼出。',
+    summary: 'Windows 本地资料搜索。按 Alt+Space 呼出，按文件名、正文或截图文字找回资料。',
     tags: ['Electron', 'React', 'TypeScript', 'SQLite FTS5', '本地 OCR'],
     keywords: ['记忆晾衣绳', '本地检索', '剪贴板历史', '截图文字', '中转篮', '资料整理'],
-    status: '本地开发 · v2.6.0',
+    status: '本地开发 · v2.6.1',
     featured: true,
     image: {
       src: 'assets/images/recallai-2-6-preview.webp', smallSrc: 'assets/images/recallai-2-6-preview-640.webp', width: 980, height: 650,
       caption: 'RecallAI 2.6.0 的待机预览，展示应用内置的示例卡片。'
     },
-    detail: 'RecallAI 是 Windows 上的本地资料搜索工具。按 Alt+Space 呼出「记忆晾衣绳」，就能用文件名、正文片段或截图里的文字找回资料。文档索引、OCR 和搜索都在本机完成。',
+    detail: 'RecallAI 是 Windows 上的本地资料搜索工具。按 Alt+Space 呼出「记忆晾衣绳」，就能用文件名、正文片段或截图里的文字找回资料。文档索引、OCR 和搜索都在本机完成。\n\nv2.6.1 改进了文件移动后的索引更新。在监控目录内移动文件夹时，RecallAI 会尝试重新关联原卡片，保留已有备注和置顶。单独收纳的文件即使内容相同，也可以保留各自的副本和主题归属。',
     sections: [
       {
         heading: '把资料挂上晾衣绳',
